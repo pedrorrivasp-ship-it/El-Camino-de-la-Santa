@@ -191,3 +191,14 @@
   font-style: normal;
   color: #3e2723;
 }
+
+/* Imagen opcional de la misión (solo aparece si se cargó una) */
+.mission-image {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(139, 90, 43, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  margin-bottom: 0.5rem;
+}
