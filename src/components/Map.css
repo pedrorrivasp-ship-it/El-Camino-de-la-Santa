@@ -1,0 +1,58 @@
+.map-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.map-frame {
+  border: 12px solid #2a1b12;
+  border-radius: 8px;
+  padding: 15px;
+  background: #110a06;
+  box-shadow: 
+    0 25px 60px rgba(0,0,0,0.9),
+    inset 0 0 25px rgba(0,0,0,1);
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Add corner ornaments via pseudoelements */
+.map-frame::before,
+.map-frame::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--color-gold);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.map-frame::before {
+  top: 5px; left: 5px;
+  border-right: none; border-bottom: none;
+}
+.map-frame::after {
+  bottom: 5px; right: 5px;
+  border-left: none; border-top: none;
+}
+
+.campaign-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+  filter: sepia(0.4) contrast(1.1) brightness(0.85);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+  cursor: grab;
+}
+
+.campaign-map:hover {
+  transform: scale(1.03);
+  filter: sepia(0.2) contrast(1.15) brightness(1);
+}
+.campaign-map:active {
+  cursor: grabbing;
+}

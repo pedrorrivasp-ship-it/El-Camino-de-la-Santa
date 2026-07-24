@@ -1,0 +1,213 @@
+:root {
+  --mouse-x: 50vw;
+  --mouse-y: 50vh;
+  
+  --font-title: 'Cinzel', serif;
+  --font-text: 'Lora', serif;
+  
+  --color-gold: #cfaa67;
+  --color-gold-hover: #e5cc98;
+  --color-parchment: #f1e4c3;
+  --color-ink: #2b1f13;
+  --color-bg-dark: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-text);
+  color: var(--color-parchment);
+  background-color: var(--color-bg-dark);
+  background-image: url('/wood_table_bg.png'); /* Back to wood background */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  height: 100vh;
+  margin: 0;
+  cursor: crosshair; 
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--color-gold);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Map resting on the wooden table */
+.map-on-table {
+  position: fixed;
+  top: 4%;
+  left: 4%;
+  width: 92%;
+  height: 92%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.map-on-table img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.6);
+  /* Optional: slight rotation or filters to make it look like paper */
+  transform: rotate(-1deg);
+  filter: sepia(0.1) contrast(1.05) brightness(0.95);
+}
+
+/* Dynamic Interactive Lighting */
+.lighting-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 700px at var(--mouse-x) var(--mouse-y),
+    rgba(255, 170, 70, 0.1) 0%,
+    rgba(180, 100, 30, 0.05) 30%,
+    rgba(0, 0, 0, 0.3) 60%,
+    rgba(0, 0, 0, 0.45) 80%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  z-index: 2;
+  transition: background 0.05s ease;
+}
+
+.app-header {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  background: rgba(15, 10, 5, 0.75);
+  backdrop-filter: blur(5px);
+  display: inline-block;
+  padding: 10px 25px;
+  border-radius: 8px;
+  border: 1px solid rgba(207, 170, 103, 0.3);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+/* Side navigation on the left */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: auto;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.content-container {
+  position: relative;
+  z-index: 15;
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+  width: 100%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 5px;
+}
+
+/* PARCHMENT OVERLAY & ANIMATION */
+.parchment-overlay-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+.parchment-unroll {
+  background: rgba(241, 228, 195, 0.95);
+  background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+  border: 2px solid rgba(207, 170, 103, 0.6);
+  border-radius: 4px;
+  padding: 3rem;
+  color: var(--color-ink);
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.9),
+    inset 0 0 40px rgba(139, 90, 43, 0.4);
+  position: relative;
+  transform-origin: top;
+  animation: unrollParchment 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes unrollParchment {
+  0% {
+    transform: rotateX(-90deg) scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg) scaleY(1);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #8b5a2b;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 20;
+}
+
+.close-btn:hover {
+  transform: scale(1.2);
+  color: #3e2723;
+}
+
+/* Inherit styles for factions inside parchment */
+.parchment-container {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
