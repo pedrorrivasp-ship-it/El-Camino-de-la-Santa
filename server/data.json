@@ -1,0 +1,193 @@
+{
+  "site": {
+    "title": "El Camino de la Santa",
+    "mapImage": "/mapa_campana.png"
+  },
+  "lore": {
+    "title": "El Camino de la Santa",
+    "paragraphs": [
+      "Año del Señor 1225, tricentésimo vigésimo aniversario desde la gloriosa unificación germánica.",
+      "El Sacro Imperio Romano Germánico, tierra consagrada por la gracia divina y gobernada antaño por soberanos de inmortal memoria, yace hoy corrompido en sus cimientos. La ponzoña del tiempo ha marchitado su sagrada grandeza, extendiéndose desde los más encumbrados sitiales del poder hasta los fangosos callejones donde medran los pordioseros. Monarquías y alianzas han surgido y perecido, sumiendo a la augusta nación en el abismo de la discordia.",
+      "Desde su trono de hierro, el Gran Emperador Augusto Zu Germinus se aferra al cetro con mano implacable, sostenido por las bayonetas del ejército imperial y el temido poder militar de la casa ducal Von Hellig. Sin embargo, el clamor del pueblo oprimido ha roto el silencio de los campos: facciones rebeldes se alzan en armas desafiando la autoridad imperial. A su vez, la Santa Iglesia, si bien profesa lealtad al trono desde sus altas jerarquías, muestra profundas fracturas en su clero secular y regular, mientras que las insurrecciones de los desheredados y esclavos arrastran al imperio hacia la noche más oscura del caos.",
+      "Mas es en estas horas de amargura y desolación cuando la Providencia ha decidido intervenir. Una emisaria del Altísimo, alma de noble alcurnia pero de espíritu y vida humildes, ha descendido sobre estas tierras con el sello de la gracia divina y un mandato inexorable: purgar a la nación de la podredumbre que devora sus entrañas.",
+      "¿Logrará la doncella coronar su sagrada encomienda, o sucumbirá ante la bota tiránica del soberano y sus maquinaciones? Tan solo el juicio de los cielos y el filo del acero habrán de dictar sentencia."
+    ]
+  },
+  "factions": [
+    {
+      "id": "la-santa",
+      "name": "La Santa",
+      "quote": "\"Que tiemble la oscuridad, pues no marchamos por el cetro de los hombres, sino por el mandato de los Cielos.\"",
+      "description": "Nacida del milagro en medio del caos, esta facción se agrupa en torno a la figura de la Enviada Divina, una mujer de humilde cuna tocada por la gracia del Altísimo. Sin reclamos de coronas ni ambición de feudos, sus seguidores la ven como la última esperanza de un imperio al borde del abismo.",
+      "npcs": [
+        {
+          "id": "npc-matilde",
+          "name": "Matilde",
+          "role": "Seguidora",
+          "image": "/Matilde.png",
+          "description": "Niña de 15 años y fiel seguidora de Lu, una niña que a pesar de su edad muestra una fe, lealtad y convicción ciega y absoluta hacia la santa además de una gran madurez para su edad."
+        },
+        {
+          "id": "npc-maria-meyer",
+          "name": "Maria Meyer",
+          "role": "Hija del Baron",
+          "image": "/Maria Noble.png",
+          "description": "Joven de 17 años, chica de noble cuna hija del Baron Meyer. Gracias a su cuna noble muestra una gran sabiduría y conocimiento, demostrando grandes capacidades de liderazgo."
+        },
+        {
+          "id": "npc-emma",
+          "name": "Emma",
+          "role": "Seguidora",
+          "image": "/Emma.png",
+          "description": "14 años, la menor de los seguidores, una chica plebeya algo oscura y tímida con cierta afinidad a la brujería."
+        },
+        {
+          "id": "npc-lena",
+          "name": "Lena",
+          "role": "Devota Elfa",
+          "image": "/Lena.png",
+          "description": "17 años, joven plebeya elfa, gran devota y fiel seguidora de dios, una joven con grandes habilidades de curación y apoyo debido a su fe fuerte y absoluta a dios."
+        },
+        {
+          "id": "npc-abigail",
+          "name": "Abigail",
+          "role": "Aspirante",
+          "image": "/Abigail.png",
+          "description": "18 años, una chica con un enorme corazón y firmeza, amante del ejercicio y con el sueño de convertirse en una caballera templaria a futuro."
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "rebeldes",
+      "name": "Los Rebeldes",
+      "quote": "\"El deber nos exige romper la espada cuando la mano que la sostiene sirve a la tiranía.\"",
+      "description": "Antiguos generales, ilustres comandantes y capitanes veteranos del ejército imperial que, hastiados de la complicidad y el indiferente silencio de la Corona ante las injusticias del régimen, resolvieron repudiar sus juramentos. Alzados en armas desde los bastiones del norte y enclaves estratégicos, su noble y sangriento propósito no es otro que arrancar la peste de la corrupción del trono, liberar al pueblo del dolor y devolver al Sacro Imperio su sagrada e histórica encomienda.",
+      "npcs": [
+        {
+          "id": "npc-frederick-krause",
+          "name": "Frederick Krause",
+          "role": "Lugarteniente",
+          "image": "/Frederick.png",
+          "description": "Lugarteniente importante de la facción rebelde apostado en la región Krause."
+        },
+        {
+          "id": "npc-gref-vedruv",
+          "name": "Gref Vedruv",
+          "role": "Guardia de Élite",
+          "image": "/guardia rebelde.jpg",
+          "description": "Guardia de élite perteneciente a la facción rebelde del este, antiguo caballero noble."
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "faction-7374c450",
+      "name": "Pruebita",
+      "quote": "Esta es una facción de prueba",
+      "description": "Esta es una facción de prueba, Esta es una facción de prueba, Esta es una facción de prueba",
+      "image": "/uploads/unnamed-mrzfp4n4.png",
+      "npcs": [
+        {
+          "id": "npc-6b2da500",
+          "name": "Cassia",
+          "role": "Verdugo de la Iglesia",
+          "image": "/uploads/dawbc-mrzfq7id.jpg",
+          "description": "La mismisima mamapipe"
+        }
+      ]
+    },
+    {
+      "id": "hombres-libres",
+      "name": "Los Hombres Libres",
+      "quote": "\"Mas dulce es el abrazo de la muerte en el campo de batalla que una vida de servidumbre bajo el látigo.\"",
+      "description": "Fuerza nacida del sufrimiento e ignorada por las altas esferas, esta facción la integran antiguos siervos y esclavos que aprovecharon el caos civil para romper sus grilletes. Curtidos por el dolor y los vejámenes de sus antiguos señores, se alzan como una marea implacable cuyo único fin es la erradicación total de sus opresores y la conquista de su libertad. Sin tierras fijas pero movidos por el fervor de los desesperados, los Hombres Libres no conocen el temor a la muerte, pues para ellos la tumba es un lecho más cálido que la servidumbre.",
+      "npcs": [
+        {
+          "id": "npc-hakim-masai",
+          "name": "Hakim Masai",
+          "role": "Líder",
+          "image": "/Hakim Masai.jpg",
+          "description": "Líder de los hombres libres y principal contacto, un hombre con poderes oscuros muy importante."
+        },
+        {
+          "id": "npc-termina",
+          "name": "Termina",
+          "role": "Guerrera y Maga",
+          "image": "/Termina.jpg",
+          "description": "Una tiefling con grandes habilidades marciales y mágicas, completamente leal a la causa de los hombres libres."
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "iglesia",
+      "name": "La Iglesia Germánica",
+      "quote": "\"En la palabra del Creador reside la salvación; en nuestra prudencia, el destino del Imperio.\"",
+      "description": "Cuna espiritual de la nación y cúspide del saber teológico, la Santa Iglesia se erige como el corazón doctrinal que mueve las almas del pueblo. Aunque profesa ser una institución estrictamente neutral y volcada al reino celestial, su arraigo en el pueblo y sus órdenes militares —como las fortalezas monásticas y los caballeros templarios— le otorgan una influencia política devastadora. No obstante, bajo sus imponentes muros de piedra y cúpulas doradas, la división amenaza con fracturar su aparente santidad.",
+      "npcs": [],
+      "image": ""
+    },
+    {
+      "id": "von-hellig",
+      "name": "El Ducado Von Hellig",
+      "quote": "\"El orden no se mendiga con oraciones; se forja con el peso del acero.\"",
+      "description": "La fuerza militar más formidable del imperio, rivalizando en poderío, riqueza y territorio con la mismísima Corona. Famosos por la ferocidad inapelable de sus ordenanzas y la invincibilidad de sus caballeros en armadura pesada, los Von Hellig son el pilar que sostiene el trono del Emperador Augusto. Sin embargo, tras sus estandartes carmesíes se esconde la cuna misma de la degradación imperial: una estirpe brutal donde la crueldad, la ambición desmedida y la corrupción moral han sustituido al antiguo honor caballeresco.",
+      "npcs": [
+        {
+          "id": "npc-erika-von-hellig",
+          "name": "Erika Von Hellig",
+          "role": "Comandante",
+          "image": "/Erika Von Hellig.png",
+          "description": "Comandante de los caballeros Von Hellig y el hacha de la familia, una mujer nacida y criada para la batalla, un monstruo absoluto del campo de batalla cuya sola presencia es sinónimo de la derrota más aplastante para sus enemigos."
+        }
+      ],
+      "image": ""
+    }
+  ],
+  "missions": [
+    {
+      "id": "mission-1",
+      "title": "Asegurar las Rutas del Norte",
+      "faction": "Los Rebeldes",
+      "factionColor": "#7b3b3b",
+      "location": "Zonas Disputadas de Krause (Paso del Norte)",
+      "background": "Aunque las fuerzas rebeldes han logrado tomar el control táctico de la ciudad de Krause y la fortaleza abandonada, la región circundante continúa nominalmente bajo el yugo de la Corona. Las patrullas imperiales cortan las líneas de suministro hacia el norte.",
+      "objective": "Limpiar los caminos de montaña y neutralizar las guarniciones imperiales que bloquean el paso para permitir que los refuerzos del norte lleguen a Krause y consoliden el control de la región.",
+      "reward": "Krause se asegura como bastión rebelde permanente, permitiendo a los jugadores solicitar tropas de apoyo o suministros pesados en el futuro.",
+      "consequence": "La guarnición de Krause quedará aislada y sufrirá un duro sitio por parte de las fuerzas de la Corona.",
+      "rewardLabel": "Recompensa de Facción",
+      "image": ""
+    },
+    {
+      "id": "mission-2",
+      "title": "El Gran Éxodo",
+      "faction": "Los Hombres Libres",
+      "factionColor": "#4a3e28",
+      "location": "Frontera del Ducado Von Hellig / Cordillera de las Nieves",
+      "background": "Decididos a establecerse en las profundidades del Bosque de los Lamentos, miles de esclavos liberados necesitan trasladarse desde sus campamentos improvisados. Tienen dos caminos de alto riesgo: un peligroso cruce por la traicionera cordillera o una arriesgada infiltración sigilosa por los dominios militarizados del temible Ducado Von Hellig.",
+      "objective": "Guiar, proteger o abrir paso a la columna de refugiados hacia el Bosque de los Lamentos eligiendo la ruta de la montaña (supervivencia y bestias) o la del Ducado (sigilo y combate táctico).",
+      "reward": "Lealtad incondicional de los Hombres Libres, quienes ofrecerán una red de espionaje, guerrilleros e información en zonas imperiales.",
+      "consequence": "La columna de esclavos sufrirá severas bajas intentando cruzar por su cuenta o será capturada y masacrada por la caballería de los Von Hellig.",
+      "rewardLabel": "Recompensa de Facción",
+      "image": ""
+    },
+    {
+      "id": "mission-3",
+      "title": "El Peregrinaje de la Fe",
+      "faction": "Compañeras — Lena & Abigail",
+      "factionColor": "#3a4a2e",
+      "location": "Convento Central de la Iglesia Germánica (Baluarte de la Fe)",
+      "background": "Los horrores de la guerra civil y la corrupción de la cúpula religiosa han sembrado serias dudas en el alma de Lena, quien necesita viajar al Convento Central para meditar, fortalecer su devoción y sembrar la palabra de la Santa entre las hermanas. Por su parte, la joven Abigail ansía la travesía con entusiasmo, impulsada por el deseo de ver de cerca a los legendarios Caballeros Templarios que custodian el recinto, a quienes venera con devoción.",
+      "objective": "Escortar a Lena y Abigail hasta el santuario, superar las intrigas políticas del clero local y lograr que la doctrina de la Santa sea escuchada en el seno de la Iglesia.",
+      "reward": "Lena refuerza su convicción (otorgando mejoras a sus habilidades divinas/apoyo) y Abigail gana la instrucción o bendición directa de un veterano templario.",
+      "consequence": "La fe de Lena se debilitará, afectando su desempeño, mientras que Abigail perderá la oportunidad de conectar con la orden templaria, alejando a la Iglesia de la causa de la Santa.",
+      "rewardLabel": "Recompensa Personal",
+      "image": ""
+    }
+  ],
+  "missionsNote": {
+    "label": "Nota del Cronista",
+    "text": "El grupo solo dispone del tiempo y los recursos para completar dos (2) de las tres misiones propuestas. La misión descartada tendrá consecuencias en el desarrollo geopolítico del mapa y en el estado de los aliados."
+  }
+}

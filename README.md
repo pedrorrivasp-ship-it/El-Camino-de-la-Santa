@@ -1,16 +1,121 @@
-# React + Vite
+# El Camino de la Santa
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Registro histórico para la campaña de rol *El Camino de la Santa*: mapa, lore,
+facciones con sus personajes y misiones activas. Incluye un panel de
+administración para editar todo el contenido sin tocar código.
 
-Currently, two official plugins are available:
+Hecho con React 19 + Vite, y un servidor Express mínimo que guarda el contenido
+en un archivo JSON y las imágenes en disco.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Levantar el proyecto
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Página pública → http://localhost:5173/
+- Panel de administración → http://localhost:5173/admin
 
-## Expanding the Oxlint configuration
+`npm run dev` levanta dos procesos a la vez: la web (Vite, puerto 5173) y la API
+(Express, puerto 3001). Vite redirige `/api` y `/uploads` a la API, así que
+siempre se navega por el 5173.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Contraseña del panel
+
+Por defecto es `camino1225`. Para cambiarla, copiá `.env.example` como `.env` y
+editala:
+
+```bash
+cp .env.example .env
+```
+
+```
+ADMIN_PASSWORD=tu-clave-secreta
+PORT=3001
+```
+
+El archivo `.env` no se sube a git. Hay que reiniciar `npm run dev` después de
+cambiarlo.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Web + API juntas, con recarga en caliente |
+| `npm run dev:web` | Solo la web (Vite) |
+| `npm run dev:api` | Solo la API (Express) |
+| `npm run build` | Compila la web a `dist/` |
+| `npm start` | Sirve `dist/` y la API desde un solo proceso (producción) |
+| `npm run lint` | oxlint |
+
+## El panel de administración
+
+En `/admin`, tras ingresar la contraseña, hay cuatro secciones:
+
+- **General** — título de la campaña e **imagen del mapa**.
+- **Lore** — título y párrafos. La primera letra del primer párrafo se dibuja
+  como capitular. Los párrafos se agregan, borran y reordenan.
+- **Facciones** — cita, descripción y emblema opcional de cada facción, más sus
+  **personajes** (nombre, rol, retrato y descripción). Todo se crea, edita,
+  reordena y elimina.
+- **Misiones** — todos los campos de cada misión, incluido el color de la
+  etiqueta de facción y una imagen opcional. La numeración (#1, #2…) sale del
+  orden de la lista. Abajo se edita la nota del cronista.
+
+Los cambios se acumulan hasta que apretás **Guardar cambios**; el indicador de
+la barra superior avisa si hay cambios sin guardar, y el navegador pregunta
+antes de cerrar la pestaña si los hay. **Descartar** vuelve a lo último guardado.
+
+### Imágenes
+
+Cada campo de imagen permite subir un archivo nuevo, elegir una de las que ya
+están en el proyecto, escribir una ruta a mano o quitarla. Se aceptan PNG, JPG,
+WEBP, GIF, AVIF y SVG de hasta 12 MB.
+
+Las imágenes subidas van a `server/uploads/` y se sirven desde `/uploads/…`.
+Las que ya venían con el proyecto siguen en `public/`.
+
+## Dónde vive el contenido
+
+Todo el contenido está en **`server/data.json`**: título, mapa, lore, facciones,
+personajes y misiones. Se puede editar a mano con cuidado, pero lo normal es
+usar el panel.
+
+Cada vez que se guarda, el servidor escribe primero un archivo temporal y recién
+después reemplaza el original, así una interrupción no puede dejar el archivo a
+medias. Además deja una copia con fecha en `server/backups/` (conserva las
+últimas 20).
+
+Ese mismo `data.json` viaja dentro del bundle como contenido de respaldo: si la
+API no responde, la página igual se ve con el último contenido compilado en
+lugar de quedar vacía.
+
+## Estructura
+
+```
+server/
+  index.js        API: leer y guardar contenido, subir imágenes, login
+  data.json       todo el contenido de la campaña
+  uploads/        imágenes subidas desde el panel
+  backups/        copias automáticas de data.json
+src/
+  App.jsx         página pública; deriva a /admin
+  useData.js      contexto de contenido
+  DataContext.jsx carga el contenido desde la API
+  components/     página pública (lore, facciones, misiones, pestañas)
+  admin/          panel de administración
+public/           imágenes originales del proyecto
+```
+
+## Publicar
+
+```bash
+npm run build
+npm start
+```
+
+`npm start` levanta un solo proceso que sirve la web compilada, la API y las
+imágenes subidas. Necesita quedar corriendo en el servidor: el sitio ya no es
+puramente estático, porque el contenido y las imágenes se leen y escriben en
+disco.

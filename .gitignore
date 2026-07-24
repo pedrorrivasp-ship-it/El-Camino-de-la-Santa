@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Admin CMS: contraseña, imágenes subidas y copias de seguridad
+.env
+server/uploads/*
+!server/uploads/.gitkeep
+server/backups/
+server/data.json.tmp
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
