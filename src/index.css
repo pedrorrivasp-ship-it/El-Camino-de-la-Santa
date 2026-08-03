@@ -22,7 +22,7 @@ body {
   font-family: var(--font-text);
   color: var(--color-parchment);
   background-color: var(--color-bg-dark);
-  background-image: url('/wood_table_bg.png'); /* Back to wood background */
+  background-image: url('/wood-table-bg.png'); /* Back to wood background */
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

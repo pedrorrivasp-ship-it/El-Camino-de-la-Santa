@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "El Camino de la Santa",
-    "mapImage": "/mapa_campana.png"
+    "mapImage": "/mapa-campana.png"
   },
   "lore": {
     "title": "El Camino de la Santa",
@@ -24,39 +24,39 @@
           "id": "npc-matilde",
           "name": "Matilde",
           "role": "Seguidora",
-          "image": "/uploads/matilde-ms3n3rg5.png",
+          "image": "/matilde.png",
           "description": "Niña de 15 años y fiel seguidora de Lu, una niña que a pesar de su edad muestra una fe, lealtad y convicción ciega y absoluta hacia la santa además de una gran madurez para su edad."
         },
         {
           "id": "npc-maria-meyer",
           "name": "Maria Meyer",
           "role": "Hija del Baron",
-          "image": "/uploads/maria-ms3n3yrz.png",
+          "image": "/maria.png",
           "description": "Joven de 17 años, chica de noble cuna hija del Baron Meyer. Gracias a su cuna noble muestra una gran sabiduría y conocimiento, demostrando grandes capacidades de liderazgo."
         },
         {
           "id": "npc-emma",
           "name": "Emma",
           "role": "Seguidora",
-          "image": "/uploads/emma-ms3n44hz.png",
+          "image": "/emma.png",
           "description": "14 años, la menor de los seguidores, una chica plebeya algo oscura y tímida con cierta afinidad a la brujería."
         },
         {
           "id": "npc-lena",
           "name": "Lena",
           "role": "Devota Elfa",
-          "image": "/uploads/lena-ms3n4b3u.png",
+          "image": "/lena.png",
           "description": "17 años, joven plebeya elfa, gran devota y fiel seguidora de dios, una joven con grandes habilidades de curación y apoyo debido a su fe fuerte y absoluta a dios."
         },
         {
           "id": "npc-abigail",
           "name": "Abigail",
           "role": "Aspirante",
-          "image": "/uploads/abigail-ms3n4g96.png",
+          "image": "/abigail.png",
           "description": "18 años, una chica con un enorme corazón y firmeza, amante del ejercicio y con el sueño de convertirse en una caballera templaria a futuro."
         }
       ],
-      "image": "/uploads/logo-santa-ms3mqgem.png"
+      "image": "/logo-santa.png"
     },
     {
       "id": "rebeldes",
@@ -68,18 +68,18 @@
           "id": "npc-frederick-krause",
           "name": "Frederick Krause",
           "role": "Lugarteniente",
-          "image": "/Frederick.png",
+          "image": "/frederick.png",
           "description": "Lugarteniente importante de la facción rebelde apostado en la región Krause."
         },
         {
           "id": "npc-gref-vedruv",
           "name": "Gref Vedruv",
           "role": "Guardia de Élite",
-          "image": "/guardia rebelde.jpg",
+          "image": "/guardia-rebelde.jpg",
           "description": "Guardia de élite perteneciente a la facción rebelde del este, antiguo caballero noble."
         }
       ],
-      "image": "/uploads/logo-rebeldes-ms3mqpug.png"
+      "image": "/logo-rebeldes.png"
     },
     {
       "id": "hombres-libres",
@@ -91,18 +91,18 @@
           "id": "npc-hakim-masai",
           "name": "Hakim Masai",
           "role": "Líder",
-          "image": "/Hakim Masai.jpg",
+          "image": "/hakim-masai.jpg",
           "description": "Líder de los hombres libres y principal contacto, un hombre con poderes oscuros muy importante."
         },
         {
           "id": "npc-termina",
           "name": "Termina",
           "role": "Guerrera y Maga",
-          "image": "/Termina.jpg",
+          "image": "/termina.jpg",
           "description": "Una tiefling con grandes habilidades marciales y mágicas, completamente leal a la causa de los hombres libres."
         }
       ],
-      "image": "/uploads/logo-hombres-libres-ms3mqyzp.png"
+      "image": "/logo-hombres-libres.png"
     },
     {
       "id": "iglesia",
@@ -114,25 +114,25 @@
           "id": "npc-854c1dd1",
           "name": "Clarice",
           "role": "Pontifice",
-          "image": "/uploads/pontifice-clarice-msckwwmq.jpg",
+          "image": "/pontifice-clarice.jpg",
           "description": "\"Aquella que una vez sostuvo la voz del Creador en la tierra, hoy rinde su corona ante la verdadera manifestación de lo sagrado.\"\n\nConsiderada por años la figura más sagrada del continente y la voz más cercana a Dios. Clarice ha sido el pilar espiritual de la fe, una mujer de devoción inquebrantable y serenidad absoluta. Antes del advenimiento de Lu, muchos creían que ningún mortal poseía una gracia tan pura como la suya. Hoy, tras reconocer la verdadera chispa divina en la Santa, su lealtad no se ha resquebrajado, sino que ha encontrado un nuevo y ferviente propósito: guiar a la Iglesia para servir a los designios de la nueva era."
         },
         {
           "id": "npc-7ed80935",
           "name": "Guillermo",
           "role": "Comandante de la Orden Templaria",
-          "image": "/uploads/paladin-guillermo-mscl1sr6.jpg",
+          "image": "/paladin-guillermo.jpg",
           "description": "\"Ni el acero ni el tiempo mella a quien la gracia del Santísimo ha tomado como su escudo.\"\n\nLa fuerza personificada del brazo militar de la Iglesia. Guillermo es un caballero de presencia imponente, caracterizado por un sentido del honor inamovible y una lealtad férrea a la fe. Bendecido directamente por Dios con una vitalidad sobrehumana, su resistencia en el campo de batalla lo ha vuelto una leyenda viviente: un guerrero prácticamente inmortal al que ni las heridas mortales ni el desgaste de la guerra logran derribar. Es el baluarte sobre el cual se sostiene la defensa de la fe."
         },
         {
           "id": "npc-5293cb1d",
           "name": "Moriana",
           "role": "Cardenal de la Sede Santa",
-          "image": "/uploads/moriana-clerigo-mscl2vz4.jpg",
+          "image": "/moriana-clerigo.jpg",
           "description": "\"Cuatro siglos de historia viva, llevando la luz de la verdad a los rincones más oscuros del continente.\"\n\nCon más de 400 años de existencia, la Cardenal Moriana es la memoria viva y la teóloga más influyente de la Iglesia. Esta elfa de sabiduría milenaria ha dedicado siglos enteros a peregrinar y propagar la palabra del Santísimo a lo largo y ancho del continente. Su fe no es solo doctrina, sino una convicción forjada a través de eras de conflicto y milagros. Su influencia política y espiritual en el consejo es tan profunda como su devoción."
         }
       ],
-      "image": "/uploads/logo-iglesia-germanica-ms3mr4y1.png"
+      "image": "/logo-iglesia-germanica.png"
     },
     {
       "id": "von-hellig",
@@ -144,11 +144,11 @@
           "id": "npc-erika-von-hellig",
           "name": "Erika Von Hellig",
           "role": "Comandante",
-          "image": "/Erika Von Hellig.png",
+          "image": "/erika-von-hellig.png",
           "description": "Comandante de los caballeros Von Hellig y el hacha de la familia, una mujer nacida y criada para la batalla, un monstruo absoluto del campo de batalla cuya sola presencia es sinónimo de la derrota más aplastante para sus enemigos."
         }
       ],
-      "image": "/uploads/escudo-von-hellig-ms3mrl5i.png"
+      "image": "/escudo-von-hellig.png"
     }
   ],
   "missions": [

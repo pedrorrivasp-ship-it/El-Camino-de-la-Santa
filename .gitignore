@@ -12,12 +12,16 @@ dist
 dist-ssr
 *.local
 
-# Admin CMS: contraseña, imágenes subidas y copias de seguridad
+# Admin CMS: contraseña y copias de seguridad.
+# Las imágenes que sube el panel van a public/ y SÍ se versionan: si se
+# ignoraran, desaparecerían al clonar el repo y la página quedaría sin arte.
 .env
-server/uploads/*
-!server/uploads/.gitkeep
 server/backups/
 server/data.json.tmp
+
+# Destino anterior de las subidas; se conserva solo por compatibilidad.
+server/uploads/*
+!server/uploads/.gitkeep
 
 # Editor directories and files
 .vscode/*
