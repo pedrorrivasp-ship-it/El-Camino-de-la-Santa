@@ -125,23 +125,21 @@ imágenes subidas. Necesita quedar corriendo en el servidor: el sitio ya no es
 puramente estático, porque el contenido y las imágenes se leen y escriben en
 disco.
 
-### Wasmer Edge (solo la página pública)
+### Publicar solo la página pública (hosting estático)
 
-`wasmer.toml` y `app.yaml` publican **únicamente el sitio estático**:
+El sitio compilado en `dist/` se puede subir a cualquier hosting estático
+—Wasmer Edge, Netlify, Vercel, GitHub Pages— sin configuración especial.
 
-```bash
-npm run build
-wasmer deploy
-```
+`/admin` es una ruta que resuelve el navegador (`src/App.jsx`), no un archivo.
+Para que entrar directo no dé 404, `vite.config.js` emite una copia del index
+en `dist/admin/index.html` durante el build. Así funciona en cualquier host,
+sin depender de reglas de *rewrite* o *fallback* propias de cada plataforma.
 
-Antes del primer deploy hay que reemplazar `tu-usuario` por tu usuario de
-wasmer.io en los dos archivos.
-
-`app.yaml` pasa `--page-fallback /public/index.html` al servidor estático.
-Sin eso, `/admin` devuelve 404: es una ruta que resuelve el navegador
-(`src/App.jsx`), no un archivo del build.
-
-**La API no se despliega acá.** El panel carga pero no puede iniciar sesión ni
+**La API no se despliega así.** El panel carga pero no puede iniciar sesión ni
 guardar, porque `/api/*` no existe en un sitio estático. Para editar el
 contenido hay que usar el panel en local (`npm run dev`), commitear el
 `server/data.json` resultante y volver a desplegar.
+
+> No agregues un `wasmer.toml` que monte `dist`: esa carpeta está en
+> `.gitignore`, así que al construir desde el repo no existe y el servidor no
+> arranca (error 500). Wasmer detecta el proyecto Vite y lo compila solo.
