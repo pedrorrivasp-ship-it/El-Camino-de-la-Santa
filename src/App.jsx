@@ -4,6 +4,7 @@ import Tabs from './components/Tabs';
 import Lore from './components/Lore';
 import Factions from './components/Factions';
 import Missions from './components/Missions';
+import Objectives from './components/Objectives';
 import Admin from './admin/Admin';
 import { useData } from './useData';
 
@@ -21,6 +22,7 @@ function useIsAdminRoute() {
 
 function App() {
   const [activeTab, setActiveTab] = useState(null);
+  const [isClosing, setIsClosing] = useState(false);
   const isAdmin = useIsAdminRoute();
   const { data } = useData();
 
@@ -38,6 +40,25 @@ function App() {
 
   const site = data.site ?? {};
 
+  const handleClose = () => {
+    if (isClosing || !activeTab) return;
+    setIsClosing(true);
+    setTimeout(() => {
+      setActiveTab(null);
+      setIsClosing(false);
+    }, 750);
+  };
+
+  const handleSelectTab = (tabId) => {
+    if (isClosing) return;
+    if (tabId === activeTab) {
+      handleClose();
+    } else {
+      setIsClosing(false);
+      setActiveTab(tabId);
+    }
+  };
+
   const renderContent = () => {
     if (!activeTab) return null;
 
@@ -46,13 +67,18 @@ function App() {
       case 'lore': content = <Lore />; break;
       case 'factions': content = <Factions />; break;
       case 'missions': content = <Missions />; break;
+      case 'objectives': content = <Objectives />; break;
       default: content = null;
     }
 
     return (
-      <div className="parchment-overlay-wrapper" onClick={() => setActiveTab(null)}>
-        <div className="parchment-unroll" onClick={(e) => e.stopPropagation()}>
-          <button className="close-btn" onClick={() => setActiveTab(null)} title="Cerrar Pergamino">✖</button>
+      <div className="parchment-overlay-wrapper" onClick={handleClose}>
+        <div 
+          className={`parchment-unroll ${isClosing ? 'is-closing' : ''}`} 
+          onClick={(e) => e.stopPropagation()}
+        >
+          {isClosing && <div className="burn-fire-overlay"></div>}
+          <button className="close-btn" onClick={handleClose} title="Cerrar Pergamino">✖</button>
           {content}
         </div>
       </div>
@@ -67,6 +93,7 @@ function App() {
       </div>
 
       <div className="lighting-overlay"></div>
+      <div className="candle-halo"></div>
 
       <header className="app-header">
         <h1>{site.title}</h1>
@@ -74,7 +101,7 @@ function App() {
 
       {/* Navigation moved to the side */}
       <nav className="side-nav">
-        <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Tabs activeTab={activeTab} setActiveTab={handleSelectTab} />
       </nav>
 
       <main className="content-container">

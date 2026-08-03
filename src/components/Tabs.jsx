@@ -5,7 +5,8 @@ function Tabs({ activeTab, setActiveTab }) {
   const tabs = [
     { id: 'lore', label: 'Lore' },
     { id: 'factions', label: 'Facciones' },
-    { id: 'missions', label: 'Misiones Activas' }
+    { id: 'missions', label: 'Misiones Activas' },
+    { id: 'objectives', label: 'Objetivos Claves' }
   ];
 
   return (

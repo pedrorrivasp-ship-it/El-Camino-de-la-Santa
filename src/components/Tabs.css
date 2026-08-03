@@ -1,7 +1,7 @@
 .tabs-container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.2rem;
   align-items: flex-start;
 }
 
@@ -10,29 +10,36 @@
   border: 1px solid var(--color-gold);
   color: var(--color-gold);
   font-family: var(--font-title);
-  font-size: 1.1rem;
-  padding: 1.2rem 2rem;
+  font-size: 1rem;
+  padding: 0 1.5rem;
   border-radius: 0 8px 8px 0;
   cursor: pointer;
   transition: all 0.3s ease;
   text-transform: uppercase;
   backdrop-filter: blur(5px);
   box-shadow: 4px 4px 10px rgba(0,0,0,0.6);
-  min-width: 220px;
+  width: 250px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   text-align: left;
   border-left: none;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .tab-btn:hover {
-  background: rgba(207, 170, 103, 0.2);
+  background: rgba(207, 170, 103, 0.25);
   color: var(--color-gold-hover);
-  box-shadow: 4px 4px 15px rgba(207, 170, 103, 0.4);
-  transform: translateX(10px);
+  border-color: #fce3a6;
+  box-shadow: 0 0 18px rgba(207, 170, 103, 0.6), inset 0 0 12px rgba(207, 170, 103, 0.25);
+  /* Attached to the edge: no translateX */
 }
 
 .tab-btn.active {
   background: var(--color-gold);
   color: var(--color-ink);
-  box-shadow: 2px 0 20px rgba(207, 170, 103, 0.5);
+  box-shadow: 0 0 22px rgba(207, 170, 103, 0.7);
   font-weight: bold;
 }

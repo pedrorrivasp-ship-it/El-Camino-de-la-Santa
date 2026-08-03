@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5, h6 {
   filter: sepia(0.1) contrast(1.05) brightness(0.95);
 }
 
-/* Dynamic Interactive Lighting */
+/* Dynamic Interactive Candle Lighting */
 .lighting-overlay {
   position: fixed;
   top: 0;
@@ -79,15 +79,83 @@ h1, h2, h3, h4, h5, h6 {
   height: 100vh;
   pointer-events: none;
   background: radial-gradient(
-    circle 700px at var(--mouse-x) var(--mouse-y),
-    rgba(255, 170, 70, 0.1) 0%,
-    rgba(180, 100, 30, 0.05) 30%,
-    rgba(0, 0, 0, 0.3) 60%,
-    rgba(0, 0, 0, 0.45) 80%,
-    rgba(0, 0, 0, 0.6) 100%
+    circle 680px at var(--mouse-x) var(--mouse-y),
+    rgba(255, 220, 130, 0.22) 0%,
+    rgba(235, 155, 45, 0.13) 25%,
+    rgba(160, 80, 20, 0.07) 50%,
+    rgba(15, 8, 3, 0.35) 75%,
+    rgba(8, 4, 2, 0.65) 100%
   );
   z-index: 2;
-  transition: background 0.05s ease;
+  animation: candleFlicker 2.4s ease-in-out infinite;
+}
+
+/* Warm flickering Candle Halo right under the mouse cursor */
+.candle-halo {
+  position: fixed;
+  top: var(--mouse-y);
+  left: var(--mouse-x);
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 245, 190, 0.38) 0%,
+    rgba(255, 180, 50, 0.18) 40%,
+    rgba(220, 120, 20, 0.05) 70%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  animation: flameDance 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes candleFlicker {
+  0% {
+    opacity: 0.94;
+    filter: brightness(1);
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+  40% {
+    opacity: 0.91;
+    filter: brightness(0.96);
+  }
+  60% {
+    opacity: 0.98;
+    filter: brightness(1.05);
+  }
+  80% {
+    opacity: 0.93;
+    filter: brightness(0.98);
+  }
+  100% {
+    opacity: 0.95;
+    filter: brightness(1.02);
+  }
+}
+
+@keyframes flameDance {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.85;
+  }
+  33% {
+    transform: translate(-49%, -51%) scale(1.08);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(-51%, -49%) scale(0.97);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.95;
+  }
 }
 
 .app-header {
@@ -164,8 +232,9 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 4px;
   padding: 3rem;
   color: var(--color-ink);
-  width: 100%;
-  max-height: 80vh;
+  width: 90vw;
+  max-width: 1200px;
+  max-height: 82vh;
   overflow-y: auto;
   box-shadow: 
     0 30px 70px rgba(0, 0, 0, 0.9),
@@ -210,4 +279,80 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: none;
   border: none;
   padding: 0;
+}
+
+/* BURNING PARCHMENT EXIT EFFECT */
+.parchment-unroll.is-closing {
+  animation: parchmentBurn 0.75s ease-in forwards !important;
+  pointer-events: none;
+}
+
+@keyframes parchmentBurn {
+  0% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+    box-shadow: 
+      0 30px 70px rgba(0, 0, 0, 0.9),
+      inset 0 0 40px rgba(139, 90, 43, 0.4);
+    filter: brightness(1) sepia(0);
+  }
+  30% {
+    opacity: 0.95;
+    filter: brightness(1.25) sepia(0.7) hue-rotate(-25deg) contrast(1.5);
+    box-shadow: 
+      0 0 50px rgba(255, 100, 0, 0.9),
+      inset 0 0 80px rgba(255, 70, 0, 0.85);
+    border-color: #ff5500;
+  }
+  65% {
+    opacity: 0.6;
+    transform: scale(0.95) rotate(-1deg);
+    filter: brightness(0.4) sepia(1) hue-rotate(-45deg) contrast(2.5);
+    box-shadow: 
+      0 0 70px rgba(255, 50, 0, 1),
+      inset 0 0 110px rgba(255, 30, 0, 0.95);
+    border-color: #ff2200;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85) translateY(25px) rotate(2deg);
+    filter: brightness(0) contrast(3);
+    box-shadow: 0 0 80px rgba(255, 30, 0, 0);
+  }
+}
+
+/* Glowing Ember and Fire Flash Layer */
+.burn-fire-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  border-radius: 4px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 210, 60, 0.75) 0%,
+    rgba(255, 90, 0, 0.65) 35%,
+    rgba(200, 30, 0, 0.45) 65%,
+    rgba(20, 0, 0, 0.85) 100%
+  );
+  mix-blend-mode: color-dodge;
+  animation: fireFlash 0.75s ease-in-out forwards;
+}
+
+@keyframes fireFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
 }

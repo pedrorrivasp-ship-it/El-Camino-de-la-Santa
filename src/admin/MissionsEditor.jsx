@@ -6,6 +6,8 @@ import { newId } from './api';
 const emptyMission = () => ({
   id: newId('mission'),
   title: 'Nueva misión',
+  type: 'Principal',
+  status: 'activa',
   faction: '',
   factionColor: '#7b3b3b',
   location: '',
@@ -16,6 +18,13 @@ const emptyMission = () => ({
   rewardLabel: 'Recompensa de Facción',
   image: '',
 });
+
+const STATUS_OPTIONS = [
+  { value: 'activa', label: '✦ Activa' },
+  { value: 'en_progreso', label: '⏳ En Progreso' },
+  { value: 'completada', label: '✓ Completada' },
+  { value: 'fallida', label: '✕ Fallida' },
+];
 
 function MissionCard({ mission, index, total, onChange, onRemove, onMove }) {
   const [open, setOpen] = useState(false);
@@ -28,8 +37,18 @@ function MissionCard({ mission, index, total, onChange, onRemove, onMove }) {
           <span className="adm-chevron">{open ? '▾' : '▸'}</span>
           <span className="adm-mission-num">#{index + 1}</span>
           <span className="adm-sub-title">{mission.title || 'Sin título'}</span>
+          {mission.type && (
+            <span className="adm-tag">
+              {mission.type}
+            </span>
+          )}
+          {mission.status && (
+            <span className="adm-tag" style={{ marginLeft: '0.4rem', opacity: 0.85 }}>
+              {STATUS_OPTIONS.find(s => s.value === mission.status)?.label || mission.status}
+            </span>
+          )}
           {mission.faction && (
-            <span className="adm-tag" style={{ color: mission.factionColor, borderColor: mission.factionColor }}>
+            <span className="adm-tag" style={{ color: mission.factionColor, borderColor: mission.factionColor, marginLeft: '0.4rem' }}>
               ⚔ {mission.faction}
             </span>
           )}
@@ -45,6 +64,29 @@ function MissionCard({ mission, index, total, onChange, onRemove, onMove }) {
       {open && (
         <div className="adm-sub-body">
           <TextInput label="Título" value={mission.title} onChange={v => set({ title: v })} />
+
+          <div className="adm-grid-2">
+            <TextInput
+              label="Tipo / Categoría"
+              hint="Ej: Principal, Secundaria, Personal"
+              value={mission.type || 'Principal'}
+              onChange={v => set({ type: v })}
+            />
+            <div className="adm-field">
+              <label className="adm-label">Estado de la misión</label>
+              <select
+                className="adm-input"
+                value={mission.status || 'activa'}
+                onChange={e => set({ status: e.target.value })}
+              >
+                {STATUS_OPTIONS.map(opt => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
           <div className="adm-grid-2">
             <TextInput
@@ -68,7 +110,7 @@ function MissionCard({ mission, index, total, onChange, onRemove, onMove }) {
           <div className="adm-grid-2">
             <TextInput
               label="Etiqueta de recompensa"
-              hint="Ej: Recompensa de Facción"
+              hint="Ej: Recompensa de Facción o Recompensa Personal"
               value={mission.rewardLabel}
               onChange={v => set({ rewardLabel: v })}
             />
@@ -87,7 +129,7 @@ function MissionCard({ mission, index, total, onChange, onRemove, onMove }) {
 
           <ImageField
             label="Imagen de la misión (opcional)"
-            hint="Se muestra al desplegar la misión. Vacío = como hasta ahora"
+            hint="Se muestra al desplegar la misión"
             shape="wide"
             value={mission.image}
             onChange={v => set({ image: v })}
@@ -108,7 +150,7 @@ function MissionsEditor({ value, note, onChange, onChangeNote }) {
         <div>
           <h2>Misiones activas</h2>
           <p className="adm-section-sub">
-            La numeración (#1, #2…) se calcula por el orden de la lista.
+            La numeración (#1, #2…) se calcula por el orden de la lista. Puedes definir el tipo y el estado de cada misión.
           </p>
         </div>
         <button

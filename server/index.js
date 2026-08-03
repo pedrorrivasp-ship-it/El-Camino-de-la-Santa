@@ -112,6 +112,9 @@ app.put('/api/data', requireAuth, async (req, res) => {
   if (!Array.isArray(incoming.factions) || !Array.isArray(incoming.missions)) {
     return res.status(400).json({ error: 'Faltan las listas de facciones o misiones.' });
   }
+  if (!Array.isArray(incoming.objectives)) {
+    incoming.objectives = [];
+  }
   try {
     await writeData(incoming);
     res.json({ ok: true, savedAt: new Date().toISOString() });

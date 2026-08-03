@@ -4,6 +4,7 @@ import { clearPassword, getPassword, listImages, login, saveData, setPassword } 
 import LoreEditor from './LoreEditor';
 import FactionsEditor from './FactionsEditor';
 import MissionsEditor from './MissionsEditor';
+import ObjectivesEditor from './ObjectivesEditor';
 import SiteEditor from './SiteEditor';
 import './Admin.css';
 
@@ -12,6 +13,7 @@ const SECTIONS = [
   { id: 'lore', label: 'Lore' },
   { id: 'factions', label: 'Facciones' },
   { id: 'missions', label: 'Misiones' },
+  { id: 'objectives', label: 'Objetivos' },
 ];
 
 function LoginScreen({ onSuccess }) {
@@ -208,6 +210,12 @@ function Admin() {
               note={draft.missionsNote}
               onChange={missions => update({ missions })}
               onChangeNote={missionsNote => update({ missionsNote })}
+            />
+          )}
+          {section === 'objectives' && (
+            <ObjectivesEditor
+              value={draft.objectives}
+              onChange={objectives => update({ objectives })}
             />
           )}
         </main>

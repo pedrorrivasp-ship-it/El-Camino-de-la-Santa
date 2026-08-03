@@ -24,39 +24,39 @@
           "id": "npc-matilde",
           "name": "Matilde",
           "role": "Seguidora",
-          "image": "/Matilde.png",
+          "image": "/uploads/matilde-ms3n3rg5.png",
           "description": "Niña de 15 años y fiel seguidora de Lu, una niña que a pesar de su edad muestra una fe, lealtad y convicción ciega y absoluta hacia la santa además de una gran madurez para su edad."
         },
         {
           "id": "npc-maria-meyer",
           "name": "Maria Meyer",
           "role": "Hija del Baron",
-          "image": "/Maria Noble.png",
+          "image": "/uploads/maria-ms3n3yrz.png",
           "description": "Joven de 17 años, chica de noble cuna hija del Baron Meyer. Gracias a su cuna noble muestra una gran sabiduría y conocimiento, demostrando grandes capacidades de liderazgo."
         },
         {
           "id": "npc-emma",
           "name": "Emma",
           "role": "Seguidora",
-          "image": "/Emma.png",
+          "image": "/uploads/emma-ms3n44hz.png",
           "description": "14 años, la menor de los seguidores, una chica plebeya algo oscura y tímida con cierta afinidad a la brujería."
         },
         {
           "id": "npc-lena",
           "name": "Lena",
           "role": "Devota Elfa",
-          "image": "/Lena.png",
+          "image": "/uploads/lena-ms3n4b3u.png",
           "description": "17 años, joven plebeya elfa, gran devota y fiel seguidora de dios, una joven con grandes habilidades de curación y apoyo debido a su fe fuerte y absoluta a dios."
         },
         {
           "id": "npc-abigail",
           "name": "Abigail",
           "role": "Aspirante",
-          "image": "/Abigail.png",
+          "image": "/uploads/abigail-ms3n4g96.png",
           "description": "18 años, una chica con un enorme corazón y firmeza, amante del ejercicio y con el sueño de convertirse en una caballera templaria a futuro."
         }
       ],
-      "image": ""
+      "image": "/uploads/logo-santa-ms3mqgem.png"
     },
     {
       "id": "rebeldes",
@@ -79,23 +79,7 @@
           "description": "Guardia de élite perteneciente a la facción rebelde del este, antiguo caballero noble."
         }
       ],
-      "image": ""
-    },
-    {
-      "id": "faction-7374c450",
-      "name": "Pruebita",
-      "quote": "Esta es una facción de prueba",
-      "description": "Esta es una facción de prueba, Esta es una facción de prueba, Esta es una facción de prueba",
-      "image": "/uploads/unnamed-mrzfp4n4.png",
-      "npcs": [
-        {
-          "id": "npc-6b2da500",
-          "name": "Cassia",
-          "role": "Verdugo de la Iglesia",
-          "image": "/uploads/dawbc-mrzfq7id.jpg",
-          "description": "La mismisima mamapipe"
-        }
-      ]
+      "image": "/uploads/logo-rebeldes-ms3mqpug.png"
     },
     {
       "id": "hombres-libres",
@@ -118,15 +102,37 @@
           "description": "Una tiefling con grandes habilidades marciales y mágicas, completamente leal a la causa de los hombres libres."
         }
       ],
-      "image": ""
+      "image": "/uploads/logo-hombres-libres-ms3mqyzp.png"
     },
     {
       "id": "iglesia",
       "name": "La Iglesia Germánica",
       "quote": "\"En la palabra del Creador reside la salvación; en nuestra prudencia, el destino del Imperio.\"",
       "description": "Cuna espiritual de la nación y cúspide del saber teológico, la Santa Iglesia se erige como el corazón doctrinal que mueve las almas del pueblo. Aunque profesa ser una institución estrictamente neutral y volcada al reino celestial, su arraigo en el pueblo y sus órdenes militares —como las fortalezas monásticas y los caballeros templarios— le otorgan una influencia política devastadora. No obstante, bajo sus imponentes muros de piedra y cúpulas doradas, la división amenaza con fracturar su aparente santidad.",
-      "npcs": [],
-      "image": ""
+      "npcs": [
+        {
+          "id": "npc-854c1dd1",
+          "name": "Clarice",
+          "role": "Pontifice",
+          "image": "/uploads/pontifice-clarice-msckwwmq.jpg",
+          "description": "\"Aquella que una vez sostuvo la voz del Creador en la tierra, hoy rinde su corona ante la verdadera manifestación de lo sagrado.\"\n\nConsiderada por años la figura más sagrada del continente y la voz más cercana a Dios. Clarice ha sido el pilar espiritual de la fe, una mujer de devoción inquebrantable y serenidad absoluta. Antes del advenimiento de Lu, muchos creían que ningún mortal poseía una gracia tan pura como la suya. Hoy, tras reconocer la verdadera chispa divina en la Santa, su lealtad no se ha resquebrajado, sino que ha encontrado un nuevo y ferviente propósito: guiar a la Iglesia para servir a los designios de la nueva era."
+        },
+        {
+          "id": "npc-7ed80935",
+          "name": "Guillermo",
+          "role": "Comandante de la Orden Templaria",
+          "image": "/uploads/paladin-guillermo-mscl1sr6.jpg",
+          "description": "\"Ni el acero ni el tiempo mella a quien la gracia del Santísimo ha tomado como su escudo.\"\n\nLa fuerza personificada del brazo militar de la Iglesia. Guillermo es un caballero de presencia imponente, caracterizado por un sentido del honor inamovible y una lealtad férrea a la fe. Bendecido directamente por Dios con una vitalidad sobrehumana, su resistencia en el campo de batalla lo ha vuelto una leyenda viviente: un guerrero prácticamente inmortal al que ni las heridas mortales ni el desgaste de la guerra logran derribar. Es el baluarte sobre el cual se sostiene la defensa de la fe."
+        },
+        {
+          "id": "npc-5293cb1d",
+          "name": "Moriana",
+          "role": "Cardenal de la Sede Santa",
+          "image": "/uploads/moriana-clerigo-mscl2vz4.jpg",
+          "description": "\"Cuatro siglos de historia viva, llevando la luz de la verdad a los rincones más oscuros del continente.\"\n\nCon más de 400 años de existencia, la Cardenal Moriana es la memoria viva y la teóloga más influyente de la Iglesia. Esta elfa de sabiduría milenaria ha dedicado siglos enteros a peregrinar y propagar la palabra del Santísimo a lo largo y ancho del continente. Su fe no es solo doctrina, sino una convicción forjada a través de eras de conflicto y milagros. Su influencia política y espiritual en el consejo es tan profunda como su devoción."
+        }
+      ],
+      "image": "/uploads/logo-iglesia-germanica-ms3mr4y1.png"
     },
     {
       "id": "von-hellig",
@@ -142,13 +148,15 @@
           "description": "Comandante de los caballeros Von Hellig y el hacha de la familia, una mujer nacida y criada para la batalla, un monstruo absoluto del campo de batalla cuya sola presencia es sinónimo de la derrota más aplastante para sus enemigos."
         }
       ],
-      "image": ""
+      "image": "/uploads/escudo-von-hellig-ms3mrl5i.png"
     }
   ],
   "missions": [
     {
-      "id": "mission-1",
+      "id": "m-1",
       "title": "Asegurar las Rutas del Norte",
+      "type": "Principal",
+      "status": "fallida",
       "faction": "Los Rebeldes",
       "factionColor": "#7b3b3b",
       "location": "Zonas Disputadas de Krause (Paso del Norte)",
@@ -156,38 +164,142 @@
       "objective": "Limpiar los caminos de montaña y neutralizar las guarniciones imperiales que bloquean el paso para permitir que los refuerzos del norte lleguen a Krause y consoliden el control de la región.",
       "reward": "Krause se asegura como bastión rebelde permanente, permitiendo a los jugadores solicitar tropas de apoyo o suministros pesados en el futuro.",
       "consequence": "La guarnición de Krause quedará aislada y sufrirá un duro sitio por parte de las fuerzas de la Corona.",
-      "rewardLabel": "Recompensa de Facción",
-      "image": ""
+      "rewardLabel": "Recompensa de Facción"
     },
     {
-      "id": "mission-2",
+      "id": "m-2",
       "title": "El Gran Éxodo",
+      "type": "Principal",
+      "status": "completada",
       "faction": "Los Hombres Libres",
-      "factionColor": "#4a3e28",
+      "factionColor": "#3a4a2e",
       "location": "Frontera del Ducado Von Hellig / Cordillera de las Nieves",
       "background": "Decididos a establecerse en las profundidades del Bosque de los Lamentos, miles de esclavos liberados necesitan trasladarse desde sus campamentos improvisados. Tienen dos caminos de alto riesgo: un peligroso cruce por la traicionera cordillera o una arriesgada infiltración sigilosa por los dominios militarizados del temible Ducado Von Hellig.",
       "objective": "Guiar, proteger o abrir paso a la columna de refugiados hacia el Bosque de los Lamentos eligiendo la ruta de la montaña (supervivencia y bestias) o la del Ducado (sigilo y combate táctico).",
       "reward": "Lealtad incondicional de los Hombres Libres, quienes ofrecerán una red de espionaje, guerrilleros e información en zonas imperiales.",
       "consequence": "La columna de esclavos sufrirá severas bajas intentando cruzar por su cuenta o será capturada y masacrada por la caballería de los Von Hellig.",
-      "rewardLabel": "Recompensa de Facción",
-      "image": ""
+      "rewardLabel": "Recompensa de Facción"
     },
     {
-      "id": "mission-3",
+      "id": "m-3",
       "title": "El Peregrinaje de la Fe",
+      "type": "Personal",
+      "status": "completada",
       "faction": "Compañeras — Lena & Abigail",
-      "factionColor": "#3a4a2e",
+      "factionColor": "#d4d4c9",
       "location": "Convento Central de la Iglesia Germánica (Baluarte de la Fe)",
       "background": "Los horrores de la guerra civil y la corrupción de la cúpula religiosa han sembrado serias dudas en el alma de Lena, quien necesita viajar al Convento Central para meditar, fortalecer su devoción y sembrar la palabra de la Santa entre las hermanas. Por su parte, la joven Abigail ansía la travesía con entusiasmo, impulsada por el deseo de ver de cerca a los legendarios Caballeros Templarios que custodian el recinto, a quienes venera con devoción.",
       "objective": "Escortar a Lena y Abigail hasta el santuario, superar las intrigas políticas del clero local y lograr que la doctrina de la Santa sea escuchada en el seno de la Iglesia.",
       "reward": "Lena refuerza su convicción (otorgando mejoras a sus habilidades divinas/apoyo) y Abigail gana la instrucción o bendición directa de un veterano templario.",
       "consequence": "La fe de Lena se debilitará, afectando su desempeño, mientras que Abigail perderá la oportunidad de conectar con la orden templaria, alejando a la Iglesia de la causa de la Santa.",
-      "rewardLabel": "Recompensa Personal",
+      "rewardLabel": "Recompensa Personal"
+    },
+    {
+      "id": "mission-55f180b5",
+      "title": "Rescate de una Creyente",
+      "type": "Principal",
+      "status": "activa",
+      "faction": "Los Rebeldes - Maria",
+      "factionColor": "#7b3b3b",
+      "location": "Region de Krause",
+      "background": "\"Las fuerzas de la Casa Von Hellig han cerrado el cerco sobre la región de Krause. En medio del caos, la estratega María se encuentra acorralada. Si sus defensas caen, la resistencia en el norte perderá una de sus mentes más brillantes.\"",
+      "objective": "Movilizar a tus tropas hacia la región de Krause, romper el asedio de las fuerzas Von Hellig y asegurar la extracción a salvo de María.",
+      "reward": "•La vida de María es asegurada, sumándose a tu causa.\n\n• La Región de Krause vuelve a estar bajo el control total de los rebeldes.",
+      "consequence": "• Las fuerzas rebeldes en la región de Krause son completamente destruidas.\n\n\n• María es capturada por Georg Von Hellig, cayendo en sus despiadadas manos.",
+      "rewardLabel": "Recompensa de Facción",
+      "image": ""
+    },
+    {
+      "id": "mission-1d0631d8",
+      "title": "La Corrupción Sagrada",
+      "type": "Principal",
+      "status": "activa",
+      "faction": "La Santa Sede",
+      "factionColor": "#d4d4c9",
+      "location": "Catedralicio",
+      "background": "\"La podredumbre se ha apoderado de los cimientos de la fe. El Sumo Sacerdote Michael Von Hausen ha transformado la palabra sagrada en una herramienta de dominación y codicia desde las entrañas del Gran Bastión.\"",
+      "objective": "Infiltrarse o marchar sobre el Gran Bastión de la fe y ajustar cuentas con el Sumo Sacerdote para extirpar la herejía desde la raíz.",
+      "reward": "• Unificación de la Iglesia: La Santa Sede vuelve a ser una sola y la presencia divina retorna a su hogar.\n\n• Los verdaderos seguidores de Dios se unen a tu causa, brindándote su fiel apoyo y fe en la sagrada misión.",
+      "consequence": "• El Sumo Sacerdote descubre a los disidentes de la capilla central, marcándolos oficialmente como insurgentes y herejes.\n\n• La Santa Sede entra en un estado de disputa interna violenta, fracturando aún más al clero.",
+      "rewardLabel": "Recompensa de Facción",
+      "image": ""
+    },
+    {
+      "id": "mission-76ecab5d",
+      "title": "Elimina al Verdugo",
+      "type": "Principal",
+      "status": "activa",
+      "faction": "Los Rebeldes",
+      "factionColor": "#e62d2d",
+      "location": "Nordieeo",
+      "background": "\"La marea de la guerra nos da una tregua efímera. Erika Von Hellig ha avanzado precipitadamente en escaramuzas hacia el norte y ha quedado aislada del grueso del ejército ducal, escoltada únicamente por su guardia personal de caballeros.\"",
+      "objective": "Emboscar a Erika en territorio hostil y eliminar a la mayor amenaza militar de la Casa Von Hellig antes de que regrese a sus líneas.",
+      "reward": "• Muerte del Pecado de la Ira: Eliminar a Erika asesta un daño fatal e irreparable a las filas de los Von Hellig, quebrando la moral y el liderazgo de sus caballeros.",
+      "consequence": "• Erika logra replegarse con éxito al ducado, reforzando y reorganizando sus tropas.\n\n• Jamás se volverá a presentar una oportunidad tan limpia y aislada para eliminarla.",
+      "rewardLabel": "Recompensa de Facción",
       "image": ""
     }
   ],
   "missionsNote": {
     "label": "Nota del Cronista",
     "text": "El grupo solo dispone del tiempo y los recursos para completar dos (2) de las tres misiones propuestas. La misión descartada tendrá consecuencias en el desarrollo geopolítico del mapa y en el estado de los aliados."
-  }
+  },
+  "objectives": [
+    {
+      "id": "obj-92279b79",
+      "title": "Erika Von Hellig, El pecado de la ira.",
+      "type": "Principal",
+      "status": "en_progreso",
+      "description": "Conocida entre los Hombres Libres como la tempestad del campo de batalla. Su presencia no conoce igual y su fuerza jamás ha encontrado un superior sobre la tierra. Es la espada implacable que aplasta cualquier brote de insurrección con crueldad absoluta. Mientras su corazón siga latiendo, todo intento de revolución será sofocado en sangre y ceniza. Su eliminación no es solo un objetivo: es el único camino para la victoria.",
+      "reward": "La muerte de Erika inflige un daño fatal e irreparable a la maquinaria bélica de la Casa Von Hellig. Al caer su comandante más temida y hábil, el orden de sus fuerzas se quiebra: los caballeros y tropas de élite pierden a la líder que mantenía su disciplina de hierro, sumiendo a los batallones en el desconcierto y debilitando severamente su capacidad de respuesta ofensiva ante la rebelión."
+    },
+    {
+      "id": "obj-d059505f",
+      "title": "Georg Von Hellig, El pecado de la lujuria.",
+      "type": "Principal",
+      "status": "en_progreso",
+      "description": "Un hombre que ha trocado su honor de noble por la depravación más vil. Georg dedica sus días al exceso, la perversión y a saciar sus impulsos más oscuros sin medir el sufrimiento ajeno. Su existencia es un veneno activo; su influencia y su sed insaciable de placer vil no conocen pausa, devorando la inocencia de todo lo que rodea su dominio.",
+      "reward": "La eliminación del único heredero directo destruye el futuro de la Casa Von Hellig. Al quedar la familia sin una línea de sucesión clara, la legitimidad de su estirpe cae en picada. Esto desatará brutales disputas internas, sospechas entre los nobles menores y luchas de poder por reclamar los títulos, carcomiendo la estabilidad del ducado desde adentro."
+    },
+    {
+      "id": "obj-18c8392a",
+      "title": "Luisa Von Hellig, El pecado de la Avaricia.",
+      "type": "Principal",
+      "status": "en_progreso",
+      "description": "Bajo el manto del Duque se oculta la verdadera tiranía de Hellig. Luisa gobierna desde las sombras alimentada por la absoluta convicción de que el mundo y sus gentes le pertenecen por derecho. No duda en ordenar matanzas, derramar la sangre de inocentes o perpetrar las mayores abominaciones con tal de satisfacer sus caprichos. Su ambición es un pozo sin fondo.",
+      "reward": "Con la muerte de Luisa se arranca la verdadera mente maestra de la familia. Sin su intelecto calculador, su crueldad dirigida y sus maniobras políticas, la Casa Von Hellig perderá el rumbo estratégico. Las órdenes de la corte se volverán erráticas, los movimientos de sus aliados serán torpes y cometarán descuidos críticos que la Resistencia podrá aprovechar."
+    },
+    {
+      "id": "obj-63f69e69",
+      "title": "Luis Von Hellig, El pecado de la pereza.",
+      "type": "Principal",
+      "status": "en_progreso",
+      "description": "Aquel que debió ser la cúspide de la caballería y un pilar de justicia ha quedado reducido a un cascarón vacío; un vago despojado de poder real en su propio hogar. Aunque su maldad no sea activa, su cobarde inacción y su absoluta negligencia han dejado al pueblo a merced de los monstruos. Es la marioneta perfecta para los poderosos, y su silencio es tan letal como la peor de las espadas.",
+      "reward": "Eliminar al Duque vacía la cabeza legal de la casa ducal. Al desaparecer el único símbolo de autoridad oficial, las tropas y barones restantes se dividirán en facciones independientes y hostiles, luchando encarnizadamente entre sí por el control del territorio.\n\n⚠️ Condición de Victoria Absoluta: Si Luis es el último sobreviviente de la familia Von Hellig y cae tras sus parientes, su muerte sellará el colapso definitivo y la erradicación total de la Casa Von Hellig de la historia del imperio."
+    },
+    {
+      "id": "obj-ab75c6cd",
+      "title": "Theodor Schmidt Krause, El pecado de la gula.",
+      "type": "Principal",
+      "status": "completado",
+      "description": "Un hombre consumido por la forma más grotesca de la gula. Desfigurado por sus propios desvíos y una hambre insaciable, el Marqués despeñó su alma hacia el horror absoluto al incursionar en la tortura y el canibalismo para saciar sus enfermizos fetiches culinarios. Su palacio es un matadero de inocentes que exige ser purificado con fuego.",
+      "reward": "Su caída acaba de inmediato con el yugo de terror, tortura y depravación que atenazaba a sus tierras. Sin el Marqués para someter a la población, el control de la región de Krause colapsará por completo, cediendo el territorio, sus recursos y a su gente directamente al mando de los rebeldes, estableciendo una base firme para la resistencia."
+    },
+    {
+      "id": "obj-655d109d",
+      "title": "Michael Von Hausen, El pecado de la envidia.",
+      "type": "Principal",
+      "status": "en_progreso",
+      "description": "El veneno vestido de sotana. Tras perder la elección al solio pontificio, el rencor devoró su espíritu, llevándolo a codiciar el poder absoluto y las riquezas de la tierra al punto de auto-proclamarse la voz de Dios. Es un clérigo corrupto y abominable que no vacila en bañar los altares con la sangre de los justos para justificar su \"sagrada misión\".",
+      "reward": "Su eliminación extirpa de raíz la podredumbre y la corrupción que el falso cura infundió en el clero imperial. Con su muerte, el miedo se disipa y los remanentes leales y genuinos de la Iglesia ganan la libertad para actuar: unirán sus fuerzas a la causa, usando sus bendiciones y recursos para limpiar, purificar y sanar el reino destruido por la guerra."
+    },
+    {
+      "id": "obj-4093f61a",
+      "title": "Augusto Zu Germinus, El pecado de la Avaricia.",
+      "type": "Principal",
+      "status": "en_progreso",
+      "description": "Tras la muerte del legítimo soberano sin dejar heredero, Augusto reclamó la corona mediante el asesinato y la traición. Bajo su manto imperial, ha arrastrado al reino entero a la desidia, la descomposición y la dictadura, decapitando a cualquiera que ose cuestionar su trono. Representa la avaricia en su estado más puro: la creencia enfermiza de que un imperio entero existe solo para servir a su voluntad.",
+      "reward": "La muerte de Augusto pone fin de forma absoluta a su mandato sangriento. La corona usurpada cae y su reinado del terror se evapora. Este acto final abre la encrucijada definitiva para el continente: la oportunidad de que el Imperio finalmente sane sus heridas y reconstruya un nuevo orden... o el golpe de gracia que lo disolverá para siempre en las cenizas del tiempo."
+    }
+  ]
 }
