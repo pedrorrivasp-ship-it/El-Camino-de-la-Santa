@@ -356,3 +356,124 @@ h1, h2, h3, h4, h5, h6 {
     transform: scale(1.06);
   }
 }
+
+/* ============================================================== RESPONSIVE
+
+   Todo lo que sigue vive dentro de media queries: la vista de escritorio
+   queda exactamente igual que antes. */
+
+@media (max-width: 900px) {
+  .app-header h1 {
+    font-size: 2rem;
+    padding: 8px 18px;
+    letter-spacing: 1px;
+  }
+
+  .content-container { padding: 4.5rem 1.25rem 6rem; }
+
+  /* La navegación deja de estar pegada al costado —donde taparía el mapa y
+     el pergamino— y pasa a una barra inferior, al alcance del pulgar.
+     El z-index queda por encima del pergamino (50) para poder cambiar de
+     sección sin cerrarlo antes. */
+  .side-nav {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    z-index: 60;
+    background: rgba(10, 7, 4, 0.94);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid rgba(207, 170, 103, 0.35);
+    padding: 0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .parchment-overlay-wrapper {
+    padding: 0.75rem 0.75rem calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .parchment-unroll {
+    width: 100%;
+    max-width: none;
+    max-height: 100%;
+    padding: 2.2rem 1.5rem 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 44px es el mínimo cómodo para tocar con el dedo. */
+  .close-btn {
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    /* 100vh no descuenta la barra del navegador móvil: la página queda más
+       alta que la pantalla y "salta" al hacer scroll. svh sí la descuenta.
+       background-attachment: fixed además parpadea en iOS Safari. */
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-attachment: scroll;
+    cursor: auto;
+  }
+
+  .app-container {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* El halo sigue al puntero: sin mouse queda clavado en el centro de la
+     pantalla, así que en táctil sobra. */
+  .candle-halo { display: none; }
+
+  .lighting-overlay {
+    animation: none;
+    background: radial-gradient(
+      circle at 50% 38%,
+      rgba(255, 220, 130, 0.16) 0%,
+      rgba(235, 155, 45, 0.09) 30%,
+      rgba(15, 8, 3, 0.4) 70%,
+      rgba(8, 4, 2, 0.68) 100%
+    );
+  }
+
+  .app-header {
+    top: 0.6rem;
+    width: 100%;
+    padding: 0 0.6rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    padding: 7px 12px;
+  }
+
+  /* Deja libre el título arriba y la barra de pestañas abajo. */
+  .map-on-table {
+    top: 4.5rem;
+    left: 2%;
+    width: 96%;
+    height: calc(100% - 11rem);
+  }
+
+  .map-on-table img { transform: none; }
+
+  .content-container { padding: 3.8rem 0.6rem 5.5rem; }
+
+  .parchment-overlay-wrapper {
+    padding: 0.5rem 0.5rem calc(4.8rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .parchment-unroll { padding: 2.4rem 1rem 1.2rem; }
+
+  /* La barra de scroll fina de escritorio es difícil de agarrar con el dedo
+     y en móvil el navegador ya la superpone solo cuando hace falta. */
+  ::-webkit-scrollbar { width: 5px; }
+}

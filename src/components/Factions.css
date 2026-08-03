@@ -331,3 +331,136 @@
   flex-shrink: 0;
   margin-bottom: 1rem;
 }
+
+/* Títulos que estaban como estilos inline en Factions.jsx. Mismos valores,
+   movidos acá para que las media queries puedan reducirlos en móvil. */
+
+.faction-name-title {
+  font-size: 2.5rem;
+  color: #3e2723;
+  margin-bottom: 1rem;
+}
+
+.faction-members-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #5c3a21;
+}
+
+.faction-empty-title {
+  font-size: 2rem;
+  color: #5c3a21;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  /* La barra lateral de facciones no cabe al costado: pasa arriba, con las
+     facciones como fichas en fila. */
+  .factions-layout { flex-direction: column; gap: 1.25rem; }
+
+  .factions-sidebar {
+    flex: none;
+    width: 100%;
+    padding: 0 0 0.5rem;
+    border-bottom: 1px solid rgba(139, 90, 43, 0.3);
+  }
+
+  .factions-title { font-size: 1.4rem; margin-bottom: 1rem; padding-bottom: 0.6rem; }
+
+  .factions-list { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+
+  .faction-item {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    padding: 0.7rem 0.9rem;
+    border-color: rgba(139, 90, 43, 0.25);
+  }
+
+  .faction-name-title { font-size: 1.9rem; }
+  .faction-members-title { font-size: 1.4rem; margin-bottom: 1.1rem; }
+  .faction-empty-title { font-size: 1.5rem; }
+
+  .npc-grid { grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 1.2rem; }
+
+  /* A la derecha no hay lugar en pantallas angostas: el detalle del
+     personaje pasa a ser una hoja que sube desde abajo. */
+  .npc-details-panel {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    /* En % y no en vh: el panel se posiciona dentro del pergamino (que tiene
+       transform, así que es su bloque contenedor) y ahí lo recorta el
+       overflow. Con vh podía quedar más alto que el pergamino. */
+    max-height: 75%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px 12px 0 0;
+    padding: 1.6rem 1.1rem 1.4rem;
+    animation: slideUpSheet 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  /* Los bordes de "pergamino enrollado" sobresalen fuera de la hoja. */
+  .npc-details-panel::before,
+  .npc-details-panel::after { display: none; }
+
+  @keyframes slideUpSheet {
+    0% { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .close-npc-btn {
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .faction-name-title { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .faction-members-title { font-size: 1.2rem; }
+
+  .faction-heading { gap: 0.8rem; }
+  .faction-emblem { width: 52px; height: 52px; margin-bottom: 0.6rem; }
+
+  .faction-quote { font-size: 1.05rem; padding: 0.8rem 0.8rem 0.8rem 1rem; margin: 1rem 0; }
+  .faction-desc { font-size: 1.02rem; line-height: 1.6; margin-top: 1rem; }
+
+  .divider { margin: 1.4rem 0; }
+
+  .npc-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  .npc-card { padding: 1rem 0.5rem; }
+
+  .npc-avatar,
+  .npc-avatar-placeholder { width: 72px; height: 72px; margin-bottom: 0.8rem; }
+
+  .npc-initial { font-size: 1.8rem; }
+  .npc-info h4 { font-size: 1rem; }
+  .npc-info p { font-size: 0.85rem; }
+
+  .npc-modal-header { gap: 1rem; margin-bottom: 1.1rem; padding-bottom: 1.1rem; }
+  .npc-modal-avatar,
+  .modal-placeholder { width: 72px; height: 72px; }
+  .npc-modal-title h3 { font-size: 1.5rem; }
+  .npc-modal-role { font-size: 1rem; }
+  .npc-modal-body { font-size: 1.02rem; line-height: 1.7; }
+}
+
+/* En pantallas táctiles no hay hover: el cartel "Ver Detalles" nunca
+   aparecería y los desplazamientos al pasar el dedo se sienten como saltos. */
+@media (hover: none) {
+  .faction-item:hover { transform: none; background: none; border-color: transparent; }
+  .faction-item.selected { background: rgba(139, 90, 43, 0.15); border-color: rgba(139, 90, 43, 0.4); }
+  .npc-card:hover { transform: none; box-shadow: none; }
+  .npc-card:hover .npc-avatar,
+  .npc-card:hover .npc-avatar-placeholder { transform: none; }
+  .clickable-npc::after { display: none; }
+}

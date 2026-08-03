@@ -56,3 +56,29 @@
 .campaign-map:active {
   cursor: grabbing;
 }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .map-frame { border-width: 8px; padding: 10px; }
+  .campaign-map { max-height: 60vh; }
+}
+
+@media (max-width: 640px) {
+  .map-frame { border-width: 5px; padding: 6px; border-radius: 5px; }
+
+  /* Los adornos de esquina de 30px se comen la imagen en pantalla chica. */
+  .map-frame::before,
+  .map-frame::after { width: 16px; height: 16px; }
+
+  .campaign-map { max-height: 55vh; }
+}
+
+@media (hover: none) {
+  /* El zoom al pasar el mouse no se puede deshacer con el dedo: queda
+     ampliado y desbordando el marco. */
+  .campaign-map:hover {
+    transform: none;
+    filter: sepia(0.4) contrast(1.1) brightness(0.85);
+  }
+}

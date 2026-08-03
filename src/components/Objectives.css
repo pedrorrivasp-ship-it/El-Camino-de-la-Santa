@@ -194,3 +194,46 @@
   color: #3e2723;
   line-height: 1.5;
 }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .objectives-title { font-size: 2rem; }
+  .objectives-subtitle { font-size: 1rem; margin-bottom: 1.5rem; }
+
+  /* minmax(320px, …) fuerza una columna de 320px aunque el contenedor sea
+     más angosto, y la tarjeta se sale de la pantalla. min() la deja
+     encogerse; en escritorio el resultado es idéntico. */
+  .objectives-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .objectives-title { font-size: 1.5rem; }
+  .objectives-subtitle { font-size: 0.92rem; margin-bottom: 1.2rem; letter-spacing: 0.5px; }
+  .objectives-filters { gap: 0.4rem; margin-bottom: 1.2rem; }
+
+  .filter-btn { font-size: 0.85rem; padding: 0.5rem 0.85rem; }
+
+  .objective-card { padding: 1.1rem; }
+  .objective-card-title { font-size: 1.15rem; }
+  .objective-description { font-size: 0.98rem; line-height: 1.55; margin-bottom: 1rem; }
+  .objective-type, .objective-status { font-size: 0.75rem; }
+  .objective-reward { padding: 0.7rem 0.85rem; }
+  .objective-reward p { font-size: 0.9rem; }
+
+  .objectives-empty { padding: 2rem 1rem; }
+}
+
+@media (hover: none) {
+  .objective-card:hover {
+    transform: none;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .filter-btn:hover { background: rgba(139, 90, 43, 0.1); color: #5c3a21; }
+  .filter-btn.active:hover { background: var(--color-gold); color: var(--color-ink); }
+}

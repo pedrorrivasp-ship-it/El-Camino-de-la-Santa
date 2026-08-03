@@ -19,11 +19,22 @@ async function request(url, { method = 'GET', body } = {}) {
     throw new Error('No se pudo contactar al servidor. ¿Está corriendo "npm run dev"?');
   }
 
-  const payload = await res.json().catch(() => ({}));
+  /* Un sitio estático con fallback de SPA responde 200 con el index.html a
+     cualquier ruta, /api incluida. Sin este control el panel leería esa
+     respuesta como un objeto vacío y daría el login por bueno. */
+  const isJson = res.headers.get('content-type')?.includes('application/json');
+  const payload = isJson ? await res.json().catch(() => ({})) : null;
+
   if (!res.ok) {
-    const err = new Error(payload.error ?? `Error ${res.status}`);
+    const err = new Error(payload?.error ?? `Error ${res.status}`);
     err.status = res.status;
     throw err;
+  }
+  if (!isJson) {
+    throw new Error(
+      'El servidor respondió algo que no es JSON. La API no está publicada: ' +
+      'en un despliegue estático el panel no puede iniciar sesión ni guardar.',
+    );
   }
   return payload;
 }

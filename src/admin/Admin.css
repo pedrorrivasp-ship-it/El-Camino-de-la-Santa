@@ -684,8 +684,57 @@ body.admin-mode {
     border-bottom: 1px solid var(--adm-line-soft);
   }
 
+  .adm-nav-btn { white-space: nowrap; flex-shrink: 0; }
+
   .adm-split { grid-template-columns: 1fr; }
   .adm-list { position: static; }
   .adm-grid-2 { grid-template-columns: 1fr; }
   .adm-main { padding: 1.25rem; }
+}
+
+@media (max-width: 640px) {
+  .adm-topbar { padding: 0.7rem 0.9rem; gap: 0.7rem; }
+  .adm-brand-sub { display: none; }
+  .adm-topbar-actions { gap: 0.4rem; width: 100%; }
+  .adm-dirty { white-space: normal; font-size: 0.8rem; }
+
+  .adm-main { padding: 0.9rem; }
+  .adm-nav { padding: 0.6rem; gap: 0.3rem; }
+
+  .adm-section-head h2 { font-size: 1.3rem; }
+  .adm-card { padding: 0.9rem; }
+  .adm-sub-body { padding: 0.5rem 0.7rem 1rem; }
+
+  /* Safari en iOS hace zoom automático al enfocar un campo con letra menor
+     a 16px, y deja la página descuadrada. */
+  .adm-input { font-size: 16px; padding: 0.7rem; }
+  .adm-input-sm { font-size: 16px; padding: 0.55rem 0.6rem; }
+
+  /* Objetivos táctiles: 26px es imposible de acertar con el dedo. */
+  .adm-icon-btn { width: 40px; height: 40px; font-size: 0.85rem; }
+  .adm-btn { padding: 0.65rem 0.9rem; font-size: 0.85rem; }
+
+  .adm-card-head,
+  .adm-sub-head { flex-wrap: wrap; gap: 0.5rem; }
+
+  /* La miniatura y los botones no entran en una fila de 320px. */
+  .adm-image-field { gap: 0.8rem; }
+  .adm-image-actions { min-width: 100%; flex-direction: row; flex-wrap: wrap; }
+  /* El campo de ruta se lleva su propia línea; si comparte fila con los
+     botones queda de unos pocos caracteres. */
+  .adm-image-actions .adm-input { flex-basis: 100%; }
+  .adm-thumb-wide { width: 130px; height: 80px; }
+
+  .adm-modal { padding: 0.75rem; }
+  .adm-modal-box { max-height: 88vh; }
+  .adm-modal-head { padding: 0.8rem 0.9rem; }
+  .adm-library {
+    padding: 0.8rem;
+    gap: 0.7rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100px, 100%), 1fr));
+  }
+  .adm-library-item img { height: 70px; }
+
+  .adm-login { padding: 1rem; }
+  .adm-login-box { padding: 1.8rem 1.2rem; }
 }

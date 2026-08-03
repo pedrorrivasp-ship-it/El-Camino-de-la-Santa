@@ -16,7 +16,7 @@ function Factions() {
   if (!selectedFaction) {
     return (
       <div className="parchment-content-inner">
-        <h2 style={{ fontSize: '2rem', color: '#5c3a21' }}>Aún no hay facciones registradas.</h2>
+        <h2 className="faction-empty-title">Aún no hay facciones registradas.</h2>
       </div>
     );
   }
@@ -46,7 +46,7 @@ function Factions() {
           {selectedFaction.image && (
             <img src={selectedFaction.image} alt="" className="faction-emblem" />
           )}
-          <h2 style={{ fontSize: '2.5rem', color: '#3e2723', marginBottom: '1rem' }}>{selectedFaction.name}</h2>
+          <h2 className="faction-name-title">{selectedFaction.name}</h2>
         </div>
         <blockquote className="faction-quote">
           {selectedFaction.quote}
@@ -55,7 +55,7 @@ function Factions() {
 
         <div className="divider"></div>
 
-        <h3 style={{ fontSize: '1.8rem', marginBottom: '1.5rem', color: '#5c3a21' }}>
+        <h3 className="faction-members-title">
           {npcs.length > 0 ? 'Miembros Notables' : 'Aún no hay miembros conocidos registrados.'}
         </h3>
 

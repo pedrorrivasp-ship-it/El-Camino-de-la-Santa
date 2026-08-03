@@ -285,3 +285,59 @@
   margin-top: 1.2rem;
   margin-bottom: 0.5rem;
 }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .missions-title { font-size: 2rem; }
+  .missions-subtitle { font-size: 1rem; margin-bottom: 1.5rem; }
+
+  /* Recompensa y consecuencia lado a lado dejan columnas ilegibles. */
+  .mission-row { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+@media (max-width: 640px) {
+  .missions-title { font-size: 1.5rem; }
+  .missions-subtitle { font-size: 0.92rem; margin-bottom: 1.2rem; letter-spacing: 0.5px; }
+  .missions-filters { gap: 0.4rem; margin-bottom: 1.2rem; }
+
+  /* El número y el texto dejan de estar centrados entre sí: con títulos de
+     dos o tres líneas el número quedaba flotando en el medio. */
+  .mission-card-header {
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .mission-number { font-size: 1.3rem; min-width: 1.5rem; }
+  .mission-title { font-size: 1.12rem; line-height: 1.3; }
+  .mission-header-badges { gap: 0.4rem; }
+  .mission-type-badge,
+  .mission-status-badge,
+  .mission-faction { font-size: 0.75rem; }
+
+  .mission-card-body { padding: 0 1rem 1.2rem; }
+  .mission-section { margin-top: 1rem; }
+  .mission-section p { font-size: 0.98rem; line-height: 1.6; }
+  .mission-label { font-size: 0.82rem; }
+
+  .reward, .consequence { padding: 0.8rem; }
+
+  .mission-image { max-height: 180px; margin-top: 1rem; }
+
+  .missions-note { padding: 1rem; gap: 0.7rem; margin-top: 1.5rem; }
+  .missions-note p { font-size: 0.95rem; line-height: 1.6; }
+  .missions-note-icon { font-size: 1.2rem; }
+
+  .missions-empty { padding: 2rem 1rem; }
+}
+
+@media (hover: none) {
+  .mission-card:hover {
+    transform: none;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .mission-card.expanded:hover { background: rgba(255, 255, 255, 0.35); }
+}

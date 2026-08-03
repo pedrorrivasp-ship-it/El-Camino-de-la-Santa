@@ -73,8 +73,13 @@ Cada campo de imagen permite subir un archivo nuevo, elegir una de las que ya
 están en el proyecto, escribir una ruta a mano o quitarla. Se aceptan PNG, JPG,
 WEBP, GIF, AVIF y SVG de hasta 12 MB.
 
-Las imágenes subidas van a `server/uploads/` y se sirven desde `/uploads/…`.
-Las que ya venían con el proyecto siguen en `public/`.
+Todas las imágenes —las que vienen con el proyecto y las que subís desde el
+panel— viven en `public/` y se sirven desde la raíz (`/matilde.png`). Se
+guardan con el nombre limpio del archivo, y solo se numera (`-2`, `-3`) si ya
+existe otra con ese nombre, así nunca se pisa arte en uso.
+
+Como están en `public/`, quedan versionadas en git: **acordate de commitear las
+imágenes nuevas**, o desaparecerán al clonar el repo o al desplegar.
 
 ## Dónde vive el contenido
 
@@ -97,15 +102,15 @@ lugar de quedar vacía.
 server/
   index.js        API: leer y guardar contenido, subir imágenes, login
   data.json       todo el contenido de la campaña
-  uploads/        imágenes subidas desde el panel
   backups/        copias automáticas de data.json
+  uploads/        destino anterior de las subidas (solo compatibilidad)
 src/
   App.jsx         página pública; deriva a /admin
   useData.js      contexto de contenido
   DataContext.jsx carga el contenido desde la API
   components/     página pública (lore, facciones, misiones, pestañas)
   admin/          panel de administración
-public/           imágenes originales del proyecto
+public/           todas las imágenes del sitio
 ```
 
 ## Publicar
@@ -119,3 +124,24 @@ npm start
 imágenes subidas. Necesita quedar corriendo en el servidor: el sitio ya no es
 puramente estático, porque el contenido y las imágenes se leen y escriben en
 disco.
+
+### Wasmer Edge (solo la página pública)
+
+`wasmer.toml` y `app.yaml` publican **únicamente el sitio estático**:
+
+```bash
+npm run build
+wasmer deploy
+```
+
+Antes del primer deploy hay que reemplazar `tu-usuario` por tu usuario de
+wasmer.io en los dos archivos.
+
+`app.yaml` pasa `--page-fallback /public/index.html` al servidor estático.
+Sin eso, `/admin` devuelve 404: es una ruta que resuelve el navegador
+(`src/App.jsx`), no un archivo del build.
+
+**La API no se despliega acá.** El panel carga pero no puede iniciar sesión ni
+guardar, porque `/api/*` no existe en un sitio estático. Para editar el
+contenido hay que usar el panel en local (`npm run dev`), commitear el
+`server/data.json` resultante y volver a desplegar.
