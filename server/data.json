@@ -130,6 +130,13 @@
           "role": "Cardenal de la Sede Santa",
           "image": "/moriana-clerigo.jpg",
           "description": "\"Cuatro siglos de historia viva, llevando la luz de la verdad a los rincones más oscuros del continente.\"\n\nCon más de 400 años de existencia, la Cardenal Moriana es la memoria viva y la teóloga más influyente de la Iglesia. Esta elfa de sabiduría milenaria ha dedicado siglos enteros a peregrinar y propagar la palabra del Santísimo a lo largo y ancho del continente. Su fe no es solo doctrina, sino una convicción forjada a través de eras de conflicto y milagros. Su influencia política y espiritual en el consejo es tan profunda como su devoción."
+        },
+        {
+          "id": "npc-43525b46",
+          "name": "Theodor Schmidt Krause",
+          "role": "Sumo Sacerdote",
+          "image": "/theodor-sumo-sacerdote.png",
+          "description": "El veneno vestido de sotana. Tras perder la elección al solio pontificio, el rencor devoró su espíritu, llevándolo a codiciar el poder absoluto y las riquezas de la tierra al punto de auto-proclamarse la voz de Dios. Es un clérigo corrupto y abominable que no vacila en bañar los altares con la sangre de los justos para justificar su \"sagrada misión\"."
         }
       ],
       "image": "/logo-iglesia-germanica.png"
@@ -146,6 +153,27 @@
           "role": "Comandante",
           "image": "/erika-von-hellig.png",
           "description": "Comandante de los caballeros Von Hellig y el hacha de la familia, una mujer nacida y criada para la batalla, un monstruo absoluto del campo de batalla cuya sola presencia es sinónimo de la derrota más aplastante para sus enemigos."
+        },
+        {
+          "id": "npc-d13af1a0",
+          "name": "Georg Von Hellig",
+          "role": "Heredero de la Casa Ducal",
+          "image": "/georg-von-hellig.png",
+          "description": "Un hombre que ha trocado su honor de noble por la depravación más vil. Georg dedica sus días al exceso, la perversión y a saciar sus impulsos más oscuros sin medir el sufrimiento ajeno. Su existencia es un veneno activo; su influencia y su sed insaciable de placer vil no conocen pausa, devorando la inocencia de todo lo que rodea su dominio."
+        },
+        {
+          "id": "npc-913b7fde",
+          "name": "Luis Von Hellig",
+          "role": "Duquesa Consorte de la casa Von Hellig",
+          "image": "/luisa-von-hellig.png",
+          "description": "Bajo el manto del Duque se oculta la verdadera tiranía de Hellig. Luisa gobierna desde las sombras alimentada por la absoluta convicción de que el mundo y sus gentes le pertenecen por derecho. No duda en ordenar matanzas, derramar la sangre de inocentes o perpetrar las mayores abominaciones con tal de satisfacer sus caprichos. Su ambición es un pozo sin fondo."
+        },
+        {
+          "id": "npc-2434a5f2",
+          "name": "Luis Von Hellig",
+          "role": "Duque de Hellig",
+          "image": "/luis-von-hellig.png",
+          "description": "Aquel que debió ser la cúspide de la caballería y un pilar de justicia ha quedado reducido a un cascarón vacío; un vago despojado de poder real en su propio hogar. Aunque su maldad no sea activa, su cobarde inacción y su absoluta negligencia han dejado al pueblo a merced de los monstruos. Es la marioneta perfecta para los poderosos, y su silencio es tan letal como la peor de las espadas."
         }
       ],
       "image": "/escudo-von-hellig.png"
