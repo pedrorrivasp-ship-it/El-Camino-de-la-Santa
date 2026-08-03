@@ -19,22 +19,25 @@ async function request(url, { method = 'GET', body } = {}) {
     throw new Error('No se pudo contactar al servidor. ¿Está corriendo "npm run dev"?');
   }
 
-  /* Un sitio estático con fallback de SPA responde 200 con el index.html a
-     cualquier ruta, /api incluida. Sin este control el panel leería esa
-     respuesta como un objeto vacío y daría el login por bueno. */
+  /* La API siempre responde JSON, incluso en los errores. Cualquier otra cosa
+     significa que no es ella la que contestó, sino el hosting: un sitio
+     estático rechaza el POST del login con un 405 y no encuentra /api/data.
+     Se comprueba antes que el código de estado para no mostrar un "Error 405"
+     que no le dice nada a quien usa el panel. */
   const isJson = res.headers.get('content-type')?.includes('application/json');
-  const payload = isJson ? await res.json().catch(() => ({})) : null;
-
-  if (!res.ok) {
-    const err = new Error(payload?.error ?? `Error ${res.status}`);
-    err.status = res.status;
-    throw err;
-  }
   if (!isJson) {
     throw new Error(
-      'El servidor respondió algo que no es JSON. La API no está publicada: ' +
-      'en un despliegue estático el panel no puede iniciar sesión ni guardar.',
+      'Este sitio está publicado sin la API, así que el panel no puede ' +
+      'iniciar sesión ni guardar cambios. Para editar el contenido, abrí el ' +
+      'panel en tu computadora con "npm run dev".',
     );
+  }
+
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(payload.error ?? `Error ${res.status}`);
+    err.status = res.status;
+    throw err;
   }
   return payload;
 }
