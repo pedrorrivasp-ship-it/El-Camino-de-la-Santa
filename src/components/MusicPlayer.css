@@ -1,0 +1,137 @@
+.music-player-widget {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  z-index: 100;
+}
+
+.music-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(15, 10, 5, 0.85);
+  border: 1px solid var(--color-gold);
+  border-radius: 30px;
+  padding: 0.4rem 0.8rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.music-controls:hover {
+  border-color: #fce3a6;
+  box-shadow: 0 0 20px rgba(207, 170, 103, 0.5);
+}
+
+.music-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-gold);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 20px;
+  transition: color 0.3s ease;
+}
+
+.music-btn:hover {
+  color: var(--color-gold-hover);
+}
+
+.music-btn.is-playing .music-icon {
+  animation: pulseGlow 2s infinite alternate;
+}
+
+.music-label {
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.volume-toggle-btn {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.volume-toggle-btn:hover {
+  transform: scale(1.15);
+}
+
+/* Equalizer Bars Animation */
+.equalizer-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  margin-left: 2px;
+}
+
+.equalizer-bars .bar {
+  width: 3px;
+  background: var(--color-gold);
+  border-radius: 2px;
+  animation: eqBounce 1.2s ease-in-out infinite alternate;
+}
+
+.equalizer-bars .b1 { height: 60%; animation-delay: 0.1s; }
+.equalizer-bars .b2 { height: 100%; animation-delay: 0.3s; }
+.equalizer-bars .b3 { height: 40%; animation-delay: 0.5s; }
+
+@keyframes eqBounce {
+  0% { height: 20%; }
+  100% { height: 100%; }
+}
+
+@keyframes pulseGlow {
+  0% { text-shadow: 0 0 5px rgba(207, 170, 103, 0.4); }
+  100% { text-shadow: 0 0 12px rgba(207, 170, 103, 0.9); }
+}
+
+/* Volume Popover */
+.volume-popover {
+  position: absolute;
+  bottom: 120%;
+  right: 0;
+  background: rgba(20, 14, 8, 0.95);
+  border: 1px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+  animation: fadeIn 0.2s ease-out;
+  min-width: 140px;
+}
+
+.volume-slider {
+  accent-color: var(--color-gold);
+  cursor: pointer;
+  width: 100%;
+}
+
+.mute-btn {
+  background: rgba(139, 90, 43, 0.2);
+  border: 1px solid rgba(207, 170, 103, 0.4);
+  color: var(--color-gold);
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mute-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}

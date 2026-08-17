@@ -5,6 +5,7 @@ import Lore from './components/Lore';
 import Factions from './components/Factions';
 import Missions from './components/Missions';
 import Objectives from './components/Objectives';
+import MusicPlayer from './components/MusicPlayer';
 import Admin from './admin/Admin';
 import { useData } from './useData';
 
@@ -107,6 +108,9 @@ function App() {
       <main className="content-container">
         {renderContent()}
       </main>
+
+      {/* Background Music Widget for Players */}
+      <MusicPlayer src="/music/La Pucelle.mp3" title="La Pucelle" />
     </div>
   )
 }
